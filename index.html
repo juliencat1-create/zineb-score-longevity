@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Score de Longévité - Zineb</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .longevity-card {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .longevity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b9d, #c44569, #667eea, #764ba2);
+        }
+        
+        .header {
+            margin-bottom: 35px;
+        }
+        
+        .title {
+            font-size: 1.5rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .circle-bg {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotate 10s linear infinite;
+        }
+        
+        .circle-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score-value {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        
+        .score-label {
+            font-size: 0.9rem;
+            color: #718096;
+            font-weight: 500;
+        }
+        
+        .assessment {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .assessment-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        
+        .assessment-text {
+            color: #4a5568;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .factors-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .factor-card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .factor-positive {
+            border-left: 4px solid #48bb78;
+        }
+        
+        .factor-attention {
+            border-left: 4px solid #ed8936;
+        }
+        
+        .factor-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .factor-positive .factor-title {
+            color: #38a169;
+        }
+        
+        .factor-attention .factor-title {
+            color: #dd6b20;
+        }
+        
+        .factor-list {
+            font-size: 0.8rem;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+        
+        .recommendations {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: left;
+        }
+        
+        .recommendations-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 12px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .recommendation-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+        
+        .recommendation-item::before {
+            content: '→';
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+            margin-top: 2px;
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .longevity-card {
+                padding: 30px 20px;
+            }
+            
+            .score-circle {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .score-value {
+                font-size: 2.5rem;
+            }
+            
+            .factors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="longevity-card">
+        <div class="header">
+            <h1 class="title">Score de Longévité</h1>
+            <p class="subtitle">Évaluation personnalisée - Zineb</p>
+        </div>
+        
+        <div class="score-circle">
+            <div class="circle-bg">
+                <div class="circle-inner">
+                    <div class="score-value">74</div>
+                    <div class="score-label">/100</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="assessment">
+            <div class="assessment-title">🎯 Évaluation Globale</div>
+            <div class="assessment-text">
+                Score favorable malgré les défis médicaux. Excellent mode de vie qui optimise les chances de vieillissement en bonne santé.
+            </div>
+        </div>
+        
+        <div class="factors-grid">
+            <div class="factor-card factor-positive">
+                <div class="factor-title">✅ Facteurs Favorables</div>
+                <div class="factor-list">
+                    • Poids santé optimal (IMC 19,5)<br>
+                    • Activité physique régulière<br>
+                    • Sommeil de qualité<br>
+                    • Alimentation consciente<br>
+                    • Arrêt tabac ancien<br>
+                    • Stress bien géré
+                </div>
+            </div>
+            
+            <div class="factor-card factor-attention">
+                <div class="factor-title">⚠️ Points d'Attention</div>
+                <div class="factor-list">
+                    • Sclérose en plaques<br>
+                    • Troubles digestifs chroniques<br>
+                    • Inflammation systémique<br>
+                    • Masse musculaire limite<br>
+                    • Intolérances multiples
+                </div>
+            </div>
+        </div>
+        
+        <div class="recommendations">
+            <div class="recommendations-title">🚀 Axes d'Optimisation</div>
+            <div class="recommendation-item">
+                Résoudre les troubles digestifs (priorité absolue)
+            </div>
+            <div class="recommendation-item">
+                Renforcer la masse musculaire progressivement
+            </div>
+            <div class="recommendation-item">
+                Surveillance micronutriments (vitamine D, B12, oméga-3)
+            </div>
+            <div class="recommendation-item">
+                Maintenir l'alimentation anti-inflammatoire
+            </div>
+            <div class="recommendation-item">
+                Poursuivre l'activité physique adaptée
+            </div>
+        </div>
+    </div>
+</body>
+</html>
